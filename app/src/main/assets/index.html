@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:sans-serif;background:#f2f5f3;color:#1d2b24}
+header{background:#1f8a5b;color:#fff;padding:22px 18px}h1{margin:0;font-size:24px}header p{margin:4px 0 0;opacity:.9}
+main{padding:16px}.card{background:#fff;border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 1px 4px #0001}
+label{display:block;font-weight:bold;margin:12px 0 6px}input{width:100%;font-size:20px;padding:12px;border:1px solid #cdd;border-radius:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.chip{flex:1;padding:12px;border:1px solid #1f8a5b;border-radius:10px;background:#fff;color:#1f8a5b;font-size:16px}
+.chip.on{background:#1f8a5b;color:#fff}.step{display:flex;align-items:center;gap:12px}.step button{width:52px;height:52px;font-size:26px;border-radius:50%;border:none;background:#1f8a5b;color:#fff}
+.step span{font-size:28px;font-weight:bold;min-width:40px;text-align:center}
+.big{font-size:40px;font-weight:bold;color:#1f8a5b;margin:4px 0}.line{display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid #eee}
+</style></head><body>
+<header><h1>Divide Conta</h1><p>Calcule gorjeta e quanto cada um paga</p></header>
+<main>
+<div class="card">
+<label for="v">Valor da conta (R$)</label><input id="v" type="number" inputmode="decimal" placeholder="0,00">
+<label>Taxa de serviço / gorjeta</label>
+<div class="row" id="tips"><button class="chip" data-t="0">0%</button><button class="chip on" data-t="10">10%</button><button class="chip" data-t="12">12%</button><button class="chip" data-t="15">15%</button></div>
+<label>Número de pessoas</label>
+<div class="step"><button id="m">−</button><span id="p">2</span><button id="a">+</button></div>
+</div>
+<div class="card"><div>Cada pessoa paga</div><div class="big" id="each">R$ 0,00</div>
+<div class="line"><span>Conta</span><span id="c">R$ 0,00</span></div>
+<div class="line"><span>Gorjeta</span><span id="g">R$ 0,00</span></div>
+<div class="line"><span><b>Total</b></span><b id="t">R$ 0,00</b></div></div>
+</main>
+<script>
+var tip=10,people=2,f=function(n){return n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})};
+function calc(){var v=parseFloat((document.getElementById('v').value||'0').replace(',','.'))||0,g=v*tip/100,t=v+g;
+document.getElementById('p').textContent=people;document.getElementById('c').textContent=f(v);
+document.getElementById('g').textContent=f(g);document.getElementById('t').textContent=f(t);
+document.getElementById('each').textContent=f(t/people);}
+document.getElementById('v').oninput=calc;
+document.getElementById('m').onclick=function(){if(people>1)people--;calc()};
+document.getElementById('a').onclick=function(){people++;calc()};
+[].forEach.call(document.querySelectorAll('.chip'),function(b){b.onclick=function(){
+[].forEach.call(document.querySelectorAll('.chip'),function(x){x.classList.remove('on')});b.classList.add('on');tip=+b.dataset.t;calc()}});
+calc();
+</script></body></html>
